@@ -50,5 +50,7 @@ const App = () => {
       <Total course={course} />    
     </div>
   )
-}
+}  
 export default App;
+
+
