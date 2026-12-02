@@ -18,7 +18,8 @@ const Statistics = ({good,bad,neutral}) => {
     return ((good)/all)
     }
   
-  return (
+  if (good+bad+neutral!==0) {
+    return (
     <div>  
       <h1>statistics</h1>
         <table>
@@ -49,8 +50,15 @@ const Statistics = ({good,bad,neutral}) => {
             </tr>
           </tbody>
         </table>
+      </div>
+    )
+  }  
+  return <div>
+    <h1>statistics</h1>
+    No feedback given
     </div>
-  )
+  
+  
 }
 
 const App = () => {
@@ -68,6 +76,7 @@ const App = () => {
   const handleNeutralClick = () => { 
     setNeutral(neutral + 1)
   }
+
 
   return (
     <div>
