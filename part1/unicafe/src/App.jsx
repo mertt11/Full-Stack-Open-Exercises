@@ -1,5 +1,58 @@
 import { useState } from 'react'
 
+const Statistics = ({good,bad,neutral}) => {
+
+  const calculateAverage = () => { 
+    let all = bad + good + neutral
+    if (all===0) {
+      return 0
+    }
+    return ((good-bad)/all)
+  }
+
+    const calculatePositive = () => { 
+      let all = bad + good + neutral
+      if (all===0) {
+        return 0
+      }
+    return ((good)/all)
+    }
+  
+  return (
+    <div>  
+      <h1>statistics</h1>
+        <table>
+          <tbody>
+            <tr>
+              <td>good</td>
+              <td>{good}</td> 
+            </tr>
+            <tr>
+              <td>neutral</td> 
+              <td>{neutral}</td>
+              </tr>
+            <tr>
+              <td>bad</td> 
+              <td>{bad}</td> 
+            </tr>
+            <tr>
+              <td>all</td> 
+              <td>{bad + good + neutral}</td> 
+            </tr>
+            <tr>
+              <td>average</td> 
+              <td>{calculateAverage()}</td> 
+            </tr>
+            <tr>
+              <td>positive</td> 
+              <td>{calculatePositive()*100} %</td> 
+            </tr>
+          </tbody>
+        </table>
+    </div>
+  )
+}
+
 const App = () => {
 
   const [good, setGood] = useState(0)
@@ -16,57 +69,13 @@ const App = () => {
     setNeutral(neutral + 1)
   }
 
-  const calculateAverage = () => { 
-    let all = bad + good + neutral
-    if (all===0) {
-      return 0
-    }
-    return ((good-bad)/all)
-  }
-
-    const calculatePositive = () => { 
-      let all = bad + good + neutral
-      if (all===0) {
-        return 0
-      }
-    return ((good)/all)
-  }
-
   return (
     <div>
       <h1>give feedback</h1>
       <button onClick={handleGoodClick}>good</button>
       <button onClick={handleNeutralClick}>neutral</button>
       <button onClick={handleBadlick}>bad</button>
-      <h1>statistics</h1>
-      <table>
-        <tbody>
-          <tr>
-            <td>good</td>
-            <td>{good}</td> 
-          </tr>
-          <tr>
-            <td>neutral</td> 
-            <td>{neutral}</td>
-            </tr>
-          <tr>
-            <td>bad</td> 
-            <td>{bad}</td> 
-          </tr>
-          <tr>
-            <td>all</td> 
-            <td>{bad + good + neutral}</td> 
-          </tr>
-          <tr>
-            <td>average</td> 
-            <td>{calculateAverage()}</td> 
-          </tr>
-          <tr>
-            <td>positive</td> 
-            <td>{calculatePositive()*100} %</td> 
-          </tr>
-        </tbody>
-      </table>
+      <Statistics good={good} bad={bad} neutral={neutral} />
     </div>
   )
 }
