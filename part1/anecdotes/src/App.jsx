@@ -24,18 +24,23 @@ const App = () => {
   };
 
   const handleVote = () => {
-    const copy = { ...votes };
+    const copy = [...votes];
     copy[selected] += 1;
     setVotes(copy);
   };
+  const highestVote = Math.max(...votes);
+  const highestVoteIndex = votes.indexOf(highestVote);
+
   return (
     <div>
-      {anecdotes[selected]}
-      <br />
-      has {votes[selected]} votes
-      <br />
+      <h1>Anecdote of the day</h1>
+      <div>{anecdotes[selected]}</div>
+      <div>has {votes[selected]} votes</div>
       <Button onClick={handleVote} text="vote" />
       <Button onClick={handleNext} text="next anecdote" />
+      <h1>Anecdote with most votes</h1>
+      <div>{anecdotes[highestVoteIndex]}</div>
+      <div>has {votes[highestVoteIndex]} votes</div>
     </div>
   );
 };
