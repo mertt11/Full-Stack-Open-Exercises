@@ -1,19 +1,25 @@
-import Header from "./Header";
-
-const Course = ({ course }) => {
-  const exercises = course.parts.map((course) => course.exercises);
-  const sum = exercises.reduce((acc, item) => acc + item, 0);
+const Course = ({ courses }) => {
   return (
     <div>
-      <Header name={course.name} />
-
-      {course.parts.map((course) => (
-        <p key={course.id}>
-          {course.name} {course.exercises}
-        </p>
-      ))}
-
-      <b>total of {sum} exercises</b>
+      <h1>Web development curriculum</h1>
+      {courses.map((course) => {
+        return (
+          <div key={course.id}>
+            <h2>{course.name}</h2>
+            {course.parts.map((part) => (
+              <p key={part.id}>
+                {part.name} {part.exercises}
+              </p>
+            ))}
+            <b>
+              total exercises{" "}
+              {course.parts
+                .map((course) => course.exercises)
+                .reduce((acc, item) => acc + item, 0)}
+            </b>
+          </div>
+        );
+      })}
     </div>
   );
 };
